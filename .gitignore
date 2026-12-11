@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.dart_tool/
+.packages
+build/
+pubspec.lock
+*.log
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,57 @@
+{
+  "name": "bangla-digits",
+  "version": "0.1.0",
+  "description": "Bengali and Western digit conversion, lakh-crore formatting, BDT currency, and Bengali number-to-words.",
+  "license": "MIT",
+  "author": "Md. Jehadur Rahman Emran (https://jehadurre.me)",
+  "homepage": "https://jehadurre.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JehadurRE/bangla-digits.git",
+    "directory": "packages/bangla-digits"
+  },
+  "keywords": [
+    "bangla",
+    "bengali",
+    "digits",
+    "taka",
+    "bdt",
+    "lakh",
+    "crore",
+    "number-to-words",
+    "i18n",
+    "bangladesh"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "test": "tsc -p tsconfig.json --noEmit && vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

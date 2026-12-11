@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  javascript:
+    name: JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: git diff --exit-code -- apps/playground/vendor/bangla-digits.js
+      - name: Smoke-test ESM and CJS builds
+        run: |
+          node --input-type=module -e "import { formatTaka, numberToBanglaWords, takaToBanglaWords } from './packages/bangla-digits/dist/index.js'; if (formatTaka('1234567.5') !== '৳১২,৩৪,৫৬৭.৫০') process.exit(1); if (numberToBanglaWords(125000) !== 'এক লাখ পঁচিশ হাজার') process.exit(1); if (takaToBanglaWords('125000.50') !== 'এক লাখ পঁচিশ হাজার টাকা পঞ্চাশ পয়সা') process.exit(1);"
+          node -e "const { formatTaka, numberToBanglaWords } = require('./packages/bangla-digits/dist/index.cjs'); if (formatTaka(10000000) !== '৳১,০০,০০,০০০.০০') process.exit(1); if (numberToBanglaWords(29) !== 'উনত্রিশ') process.exit(1);"
+
+  dart:
+    name: Dart
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/bangla_digits
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
+      - run: dart run example/main.dart
