@@ -1,0 +1,21 @@
+name: bangla_digits
+description: >-
+  Bengali and Western digit conversion, lakh-crore formatting, BDT currency,
+  and Bengali number-to-words.
+version: 0.1.0
+homepage: https://jehadurre.me
+repository: https://github.com/JehadurRE/bangla-digits
+issue_tracker: https://github.com/JehadurRE/bangla-digits/issues
+topics:
+  - bangla
+  - bengali
+  - currency
+  - formatting
+  - i18n
+
+environment:
+  sdk: ^3.3.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

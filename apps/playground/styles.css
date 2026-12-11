@@ -1,0 +1,375 @@
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("fonts/NotoSansBengali-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  src: url("fonts/NotoSansBengali-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Bengali";
+  src: url("fonts/NotoSerifBengali-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #efe6d6;
+  --sheet: #f7f1e6;
+  --ink: #1c1712;
+  --ink-soft: #4a3f34;
+  --line: #e3d5c2;
+  --green: #0e5c45;
+  --green-deep: #08382a;
+  --seal: #8d2f2c;
+  --focus: #0e5c45;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans Bengali", sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  caret-color: var(--green);
+}
+
+::selection {
+  background: #cfe6da;
+  color: var(--ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.mast,
+main,
+footer {
+  width: min(760px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.mast {
+  padding: 2.75rem 0 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Noto Serif Bengali", serif;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.mast p {
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 16px 36px rgba(48, 32, 16, 0.08);
+  padding: 1.35rem 1.35rem 1.1rem;
+}
+
+.field label,
+.decimals label,
+.segment legend,
+.ledger dt {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+textarea,
+input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fffaf3;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 4.6rem;
+  padding: 0.75rem 0.85rem;
+  line-height: 1.45;
+}
+
+textarea::-webkit-scrollbar {
+  width: 10px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #d9cbb8;
+  border: 2px solid #fffaf3;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.samples button,
+.copy {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 0.28rem 0.55rem;
+  cursor: pointer;
+}
+
+.samples button:hover,
+.copy:hover {
+  background: #fffaf3;
+}
+
+.samples button:active,
+.copy:active {
+  background: #e7f3ec;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 9.5rem;
+  gap: 0.9rem 1rem;
+  margin-top: 1.15rem;
+  align-items: start;
+}
+
+.segment {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.segment legend {
+  padding: 0;
+}
+
+.segment label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.segment label:first-of-type {
+  border-radius: 2px 0 0 2px;
+}
+
+.segment label:last-of-type {
+  border-radius: 0 2px 2px 0;
+}
+
+.segment label + label {
+  margin-left: -1px;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segment label:has(input:checked) {
+  background: var(--green);
+  border-color: var(--green);
+  color: #f7f1e6;
+  z-index: 1;
+}
+
+.segment label:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  z-index: 2;
+}
+
+.decimals input {
+  padding: 0.42rem 0.6rem;
+}
+
+.hint,
+.note {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.note {
+  margin: 1.15rem 0 0.2rem;
+  color: var(--seal);
+}
+
+.results {
+  margin-top: 0.35rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.75rem;
+  align-items: start;
+  margin-top: 1.2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero[hidden] {
+  display: none;
+}
+
+.taka {
+  margin: 0;
+  color: var(--green-deep);
+  font-family: "Noto Serif Bengali", serif;
+  font-size: clamp(1.85rem, 4vw, 2.7rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.words {
+  margin: 0.2rem 0 0;
+  color: var(--ink);
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hero .copy {
+  align-self: center;
+}
+
+.words.settle {
+  animation: settle 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ledger {
+  margin: 1rem 0 0;
+}
+
+.ledger div {
+  display: grid;
+  grid-template-columns: 8.2rem 1fr auto;
+  gap: 0.5rem 0.75rem;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.ledger dt {
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.86rem;
+}
+
+.ledger dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ledger div[hidden] {
+  display: none;
+}
+
+footer {
+  padding: 1.4rem 0 2.4rem;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+footer a {
+  color: var(--green-deep);
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 720px) {
+  .mast {
+    padding-top: 1.6rem;
+  }
+
+  .sheet {
+    padding: 1rem 0.9rem 0.85rem;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger div {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ledger dt {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .words.settle {
+    animation: none;
+  }
+}

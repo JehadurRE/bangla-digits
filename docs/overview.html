@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>bangla-digits overview</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans Bengali";
+        src: url("../apps/playground/fonts/NotoSansBengali-Regular.ttf") format("truetype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Noto Sans Bengali";
+        src: url("../apps/playground/fonts/NotoSansBengali-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "Noto Serif Bengali";
+        src: url("../apps/playground/fonts/NotoSerifBengali-Regular.ttf") format("truetype");
+        font-weight: 400;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1040px;
+        height: 560px;
+        overflow: hidden;
+        background: #efe6d6;
+        color: #1c1712;
+        font-family: "Noto Sans Bengali", sans-serif;
+      }
+      .card {
+        box-sizing: border-box;
+        height: 560px;
+        padding: 48px 64px 40px;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 54px;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .lede {
+        margin: 14px 0 0;
+        color: #4a3f34;
+        font-size: 20px;
+      }
+      .specimen {
+        margin-top: 36px;
+        padding-top: 28px;
+        border-top: 1px solid #e3d5c2;
+      }
+      .input {
+        margin: 0;
+        color: #4a3f34;
+        font-size: 18px;
+        font-variant-numeric: tabular-nums;
+      }
+      .taka {
+        margin: 8px 0 0;
+        color: #08382a;
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 48px;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .words {
+        margin: 8px 0 0;
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 28px;
+        line-height: 1.35;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 28px;
+        margin-top: 32px;
+      }
+      .label {
+        margin: 0;
+        color: #4a3f34;
+        font-size: 15px;
+      }
+      .value {
+        margin: 4px 0 0;
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 24px;
+      }
+      .digits {
+        margin: 6px 0 0;
+        font-size: 22px;
+        letter-spacing: 0.08em;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>bangla-digits</h1>
+      <p class="lede">Digits, lakh–crore grouping, taka, and Bangla words.</p>
+      <div class="specimen">
+        <p class="input">125000.50</p>
+        <p class="taka" lang="bn">৳১,২৫,০০০.৫০</p>
+        <p class="words" lang="bn">এক লাখ পঁচিশ হাজার টাকা পঞ্চাশ পয়সা</p>
+      </div>
+      <div class="row">
+        <div>
+          <p class="label">10000000</p>
+          <p class="value" lang="bn">এক কোটি</p>
+        </div>
+        <div>
+          <p class="label">29 · 39 · 79</p>
+          <p class="value" lang="bn">উনত্রিশ · উনচল্লিশ · উনআশি</p>
+        </div>
+        <div>
+          <p class="label">1234567.89</p>
+          <p class="digits" lang="bn">১২,৩৪,৫৬৭.৮৯</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
